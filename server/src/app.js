@@ -38,7 +38,9 @@ app.use(cors({ origin: env.clientUrls, credentials: false }));
 if (!env.isProd) app.use(morgan('dev'));
 app.use(express.json({ limit: '200kb' }));
 
-app.get('/api/health', (_req, res) => res.json({ ok: true }));
+app.get('/api/health', (_req, res) =>
+  res.json({ ok: true, message: 'Ecoplate API is running successfully.' })
+);
 app.use('/api', apiLimiter);
 app.use('/api/public', publicRoutes);
 app.use('/api', authRoutes);
