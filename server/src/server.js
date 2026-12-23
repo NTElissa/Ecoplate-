@@ -9,8 +9,10 @@ async function start() {
   await ensureSuperAdmin();
   await getSettings();
   app.listen(env.port, () => {
-    console.log(`Ecoplate API running on http://localhost:${env.port}`);
-    console.log(`Staff sign-in page: /${env.adminLoginPath}`);
+    const clientUrl = env.clientUrls[0] || 'http://localhost:5173';
+    console.log(`Ecoplate API listening at ${env.publicUrl}`);
+    console.log(`API health check: ${env.publicUrl}/api/health`);
+    console.log(`Staff sign-in page: ${clientUrl.replace(/\/+$/, '')}/${env.adminLoginPath}`);
   });
 }
 

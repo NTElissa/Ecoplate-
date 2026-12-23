@@ -33,14 +33,14 @@ npm run dev                 # http://localhost:5173
 ## 2. Staff sign in (hidden)
 
 There is no login button or link anywhere on the site.
-The sign-in page lives at a secret address taken from your `.env` files:
+The staff sign-in and dashboard use the address configured in your `.env` files:
 
 | File | Variable | Example |
 |---|---|---|
 | `server/.env` | `ADMIN_LOGIN_PATH` | `ecoplate-staff-7f3a9c` |
 | `client/.env` | `VITE_ADMIN_LOGIN_PATH` | `ecoplate-staff-7f3a9c` |
 
-Both must match. Then open `http://localhost:5173/ecoplate-staff-7f3a9c`.
+Both must match. Open `http://localhost:5173/ecoplate-staff-7f3a9c` to sign in; after signing in, the dashboard stays at that address.
 Anyone who visits `/login`, `/admin`, or `/dashboard` while signed out sees the normal "page not found" screen.
 **Change the secret path before going live.**
 
@@ -84,7 +84,9 @@ cd ../server && NODE_ENV=production npm start
 In production the Express server also serves `client/dist`, so one process runs everything.
 Set a long random `JWT_SECRET`, use a real `MONGO_URI`, and put the site behind HTTPS.
 Uploaded images are stored in `server/uploads`. Keep that folder on persistent storage and back it up.
-If the API is on a different domain from the site, set `CLIENT_URL` on the server and `VITE_API_URL` / `VITE_API_ORIGIN` in `client/.env`. `VITE_API_URL` can be the API origin or its `/api` base; the client adds `/api` when it is omitted.
+The Vercel config proxies `/api` and `/uploads` to `https://ecoplate-o3p5.onrender.com`, keeping browser requests same-origin so they work with the site's `connect-src 'self'` policy. Set `VITE_API_URL=/api` and clear `VITE_API_ORIGIN` in the Vercel project environment, then rebuild/redeploy the client; remove any old absolute values for these variables. If you change the API host, update both proxy destinations in `client/vercel.json`. Set `CLIENT_URL` on the server to the deployed site origin; it is used for the startup sign-in link and CORS if the API is accessed directly.
+
+The server startup log uses Render's `RENDER_EXTERNAL_URL` automatically. On other hosts, set `PUBLIC_URL` to the public API base URL to print correct API and health-check addresses.
 
 ## 7. Security already in place
 

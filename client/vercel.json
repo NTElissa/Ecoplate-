@@ -1,5 +1,7 @@
 {
   "rewrites": [
+    { "source": "/api/(.*)", "destination": "https://ecoplate-o3p5.onrender.com/api/$1" },
+    { "source": "/uploads/(.*)", "destination": "https://ecoplate-o3p5.onrender.com/uploads/$1" },
     { "source": "/(.*)", "destination": "/index.html" }
   ]
 }
